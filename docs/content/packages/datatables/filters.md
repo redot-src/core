@@ -31,6 +31,7 @@ These apply to every filter:
 - **`column`** / **`columns`** — the column(s) to filter on. Use a dotted name (e.g. `author.name`) to filter through a relationship.
 - **`or`** — when filtering multiple columns, combine them with OR (the default); pass `false` for AND.
 - **`query`** — replace the filter's default behavior with your own callback that constrains the query for the entered value.
+- **`default`** — the value applied when the table opens without this filter in the URL. See [Default values](#default-values).
 
 ## Filter types
 
@@ -120,6 +121,23 @@ TernaryFilter::make(label: __('Verified'))
         no: fn (Builder $query) => $query->whereNull('email_verified_at'),
     );
 ```
+
+### Default values
+
+Give a filter a `default` to narrow the table before the user picks anything, such as showing only open reports:
+
+```php
+TernaryFilter::make(label: __('Handled'))
+    ->default('no')
+    ->queries(
+        yes: fn (Builder $query) => $query->whereNotNull('handled_at'),
+        no: fn (Builder $query) => $query->whereNull('handled_at'),
+    );
+```
+
+The default fills in only when the URL doesn't set the filter, so links and reloads keep the user's choice, and the default itself stays out of the URL. On a select or yes/no filter with a default, the empty choice becomes "any" (`*` in the URL), so showing every row survives a reload too. The reset button puts the defaults back.
+
+Use `default`, not an initial `$filtered` value, so "any" and reset work.
 
 ### Custom query for any filter
 

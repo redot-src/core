@@ -22,6 +22,7 @@ use Redot\Datatables\Columns\Column;
 use Redot\Datatables\Exporters\ExportManager;
 use Redot\Datatables\Filters\Filter;
 use Redot\Datatables\Traits\InheritsPropertyAttributes;
+use Redot\Datatables\Traits\WithDefaultFilters;
 use Redot\Toastify\Concerns\InteractsWithToastify;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -33,6 +34,7 @@ abstract class Datatable extends Component
     use InheritsPropertyAttributes;
     use InteractsWithToastify;
     use Macroable;
+    use WithDefaultFilters;
     use WithPagination;
 
     /**
@@ -498,6 +500,7 @@ abstract class Datatable extends Component
 
             'colspan' => $this->getColspanForColumns($columns, $actions, count($bulkActions) > 0),
             'filtersOpen' => count($this->filtered) > 0,
+            'resettable' => $this->filtered != $this->defaultFilters($filters),
 
             'filterable' => count($filters) > 0,
             'selectable' => count($bulkActions) > 0,

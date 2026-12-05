@@ -17,6 +17,11 @@ abstract class Filter
     use Macroable;
 
     /**
+     * The value that shows every row of a filter that has a default.
+     */
+    public const ANY = '*';
+
+    /**
      * Unique identifier for the filter.
      */
     public ?string $index = null;
@@ -45,6 +50,11 @@ abstract class Filter
      * Determine if the filter should be applied globally.
      */
     public bool $global = false;
+
+    /**
+     * The value applied when the datatable opens without this filter in the URL.
+     */
+    public mixed $default = null;
 
     /**
      * The filter's view.
@@ -167,6 +177,24 @@ abstract class Filter
     }
 
     /**
+     * Set the value applied when the datatable opens without this filter in the URL.
+     */
+    public function default(mixed $default): static
+    {
+        $this->default = $default;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of the empty choice: "any" when the filter has a default, so choosing it outlives the default.
+     */
+    public function emptyValue(): string
+    {
+        return $this->default === null ? '' : static::ANY;
+    }
+
+    /**
      * Render the filter view.
      */
     public function render(): View
@@ -215,7 +243,7 @@ abstract class Filter
      */
     public function applyTo(Builder $query, mixed $value): void
     {
-        if (is_null($value) || $value === '') {
+        if (is_null($value) || $value === '' || $value === static::ANY) {
             return;
         }
 

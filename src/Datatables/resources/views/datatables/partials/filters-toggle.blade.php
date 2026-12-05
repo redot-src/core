@@ -2,8 +2,8 @@
     <i class="ti ti-filter"></i>
 </button>
 
-@if ($filtered)
-    <button type="button" class="btn btn-icon" wire:click="$set('filtered', [])">
+@if ($resettable)
+    <button type="button" class="btn btn-icon" wire:click="resetFilters">
         <i class="ti ti-x"></i>
     </button>
 @endif
