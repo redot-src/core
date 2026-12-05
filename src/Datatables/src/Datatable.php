@@ -6,15 +6,13 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Traits\Macroable;
 use Illuminate\View\View;
 use Livewire\Attributes\Locked;
-use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\WithPagination;
-use Redot\Datatables\Attributes\ResetPage;
 use Redot\Datatables\Columns\Column;
 use Redot\Datatables\Traits\InheritsPropertyAttributes;
 use Redot\Datatables\Traits\WithActions;
 use Redot\Datatables\Traits\WithExports;
 use Redot\Datatables\Traits\WithFilters;
+use Redot\Datatables\Traits\WithPagination;
 use Redot\Datatables\Traits\WithSearch;
 use Redot\Datatables\Traits\WithSorts;
 use Redot\Toastify\Concerns\InteractsWithToastify;
@@ -41,25 +39,6 @@ abstract class Datatable extends Component
      * Model bound to the datatable.
      */
     protected string $model;
-
-    /**
-     * The default per page options.
-     */
-    #[Locked]
-    public array $perPageOptions = [5, 10, 25, 50, 100, 250, 500];
-
-    /**
-     * The default per page value.
-     */
-    #[Url]
-    #[ResetPage]
-    public int $perPage = 10;
-
-    /**
-     * The per page value declared by the datatable class, accepted
-     * even when it is not listed in the per page options.
-     */
-    protected int $defaultPerPage;
 
     /**
      * Set the datatable maximum height.
@@ -123,22 +102,6 @@ abstract class Datatable extends Component
     abstract public function columns(): array;
 
     /**
-     * Get the pagination view.
-     */
-    public function paginationView(): string
-    {
-        return 'redot::datatables.pagination.default';
-    }
-
-    /**
-     * Refresh the datatable.
-     */
-    public function refresh(): void
-    {
-        $this->resetPage();
-    }
-
-    /**
      * Render the component.
      */
     public function render(): View
@@ -151,9 +114,7 @@ abstract class Datatable extends Component
      */
     protected function viewData(): array
     {
-        if ($this->perPage !== $this->defaultPerPage && ! in_array($this->perPage, $this->perPageOptions, true)) {
-            $this->perPage = $this->defaultPerPage;
-        }
+        $this->validatePerPage();
 
         $columns = $this->getVisibleColumns();
         $actions = $this->getVisibleActions();
