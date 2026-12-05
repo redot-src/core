@@ -21,6 +21,7 @@ use Redot\Datatables\Attributes\ResetPage;
 use Redot\Datatables\Columns\Column;
 use Redot\Datatables\Exporters\ExportManager;
 use Redot\Datatables\Filters\Filter;
+use Redot\Datatables\Traits\InheritsPropertyAttributes;
 use Redot\Toastify\Concerns\InteractsWithToastify;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -29,6 +30,7 @@ use Throwable;
 
 abstract class Datatable extends Component
 {
+    use InheritsPropertyAttributes;
     use InteractsWithToastify;
     use Macroable;
     use WithPagination;
