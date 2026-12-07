@@ -20,12 +20,17 @@ return async (selector, options = {}) => {
     }
 
     // Resolve Tabler tokens for the iframe body (parent CSS cannot style it).
-    const css = getCssProperties(document.documentElement, [
-        '--tblr-bg-forms',
-        '--tblr-body-bg',
-        '--tblr-body-color',
-        '--tblr-primary',
-    ]);
+    // Tabler defines them with var() and light-dark(), which only resolve in
+    // this document, so read each one back as a computed color.
+    const probe = document.body.appendChild(document.createElement('span'));
+    const css = {};
+
+    for (const property of ['--tblr-bg-forms', '--tblr-body-bg', '--tblr-body-color', '--tblr-primary']) {
+        probe.style.color = `var(${property})`;
+        css[property] = getComputedStyle(probe).color;
+    }
+
+    probe.remove();
 
     // Uploads go to the URL the component passes; without one, image uploads are off.
     const uploadUrl = $(selector).attr('hugerte-upload-url');
@@ -39,7 +44,7 @@ return async (selector, options = {}) => {
         branding: false,
         skin: theme === 'dark' ? 'oxide-dark' : 'oxide',
         content_css: theme === 'dark' ? 'dark' : 'default',
-        content_style: `body { background-color: ${css['--tblr-bg-forms'] || css['--tblr-body-bg']}; color: ${css['--tblr-body-color']}; } a { color: ${css['--tblr-primary']}; }`,
+        content_style: `body { color-scheme: ${theme}; background-color: ${css['--tblr-bg-forms'] || css['--tblr-body-bg']}; color: ${css['--tblr-body-color']}; } a { color: ${css['--tblr-primary']}; }`,
         plugins: 'advlist autolink code directionality link lists table image',
         toolbar:
             'undo redo | styles | bold italic underline forecolor backcolor | alignleft aligncenter alignright alignjustify outdent indent ltr rtl | bullist numlist | table image',
