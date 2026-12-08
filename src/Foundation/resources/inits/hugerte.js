@@ -6,7 +6,7 @@
  * @returns {object}
  * @see https://github.com/hugerte/hugerte-docs
  */
-return async (selector, options = {}) => {
+const initialize = async (selector, options = {}) => {
     if (typeof hugerte === 'undefined') {
         console.error('HugeRTE is not loaded.');
         return;
@@ -35,7 +35,7 @@ return async (selector, options = {}) => {
     // Uploads go to the URL the component passes; without one, image uploads are off.
     const uploadUrl = $(selector).attr('hugerte-upload-url');
 
-    options = Object.assign({}, options, {
+    const config = Object.assign({}, options, {
         selector: '#' + $(selector).attr('id'),
         language: document.documentElement.lang,
         directionality: document.documentElement.dir,
@@ -119,8 +119,21 @@ return async (selector, options = {}) => {
         },
     });
 
-    const [instance] = await hugerte.init(options);
+    const [instance] = await hugerte.init(config);
     $(selector).data('hugerte', instance);
 
-    document.addEventListener('theme:changed', () => instance?.destroy(), { once: true });
+    // The skin and content colors are fixed at init, so rebuild the editor in the new theme.
+    document.addEventListener(
+        'theme:changed',
+        () => {
+            if (!instance) return;
+
+            instance.save();
+            instance.remove();
+            initialize(selector, options);
+        },
+        { once: true },
+    );
 };
+
+return initialize;
