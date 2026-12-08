@@ -1,3 +1,15 @@
+/**
+ * Get the page's theme, which themer.js keeps as light or dark.
+ *
+ * @returns {string}
+ */
+const currentTheme = () => $('html').attr('data-bs-theme');
+
+// Coloris shares one picker between inputs, so follow theme changes once for all of them.
+document.addEventListener('theme:changed', () => {
+    if (typeof Coloris !== 'undefined') Coloris({ themeMode: currentTheme() });
+});
+
 return (selector, options = {}) => {
     const $input = $(selector);
 
@@ -8,7 +20,7 @@ return (selector, options = {}) => {
 
     const defaultOptions = {
         rtl: $('html').attr('dir') === 'rtl',
-        themeMode: localStorage.getItem(window.themerKey),
+        themeMode: currentTheme(),
         theme: 'polaroid',
         formatToggle: true,
     };
