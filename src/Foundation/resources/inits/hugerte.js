@@ -1,4 +1,17 @@
 /**
+ * Get the page's theme from the data-bs-theme attribute.
+ *
+ * @returns {string}
+ */
+const currentTheme = () => {
+    const theme = $('html').attr('data-bs-theme');
+
+    if (theme !== 'auto') return theme;
+
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+/**
  * Initialize the HugeRTE editor.
  *
  * @param {string} selector
@@ -12,12 +25,7 @@ const initialize = async (selector, options = {}) => {
         return;
     }
 
-    // Get the theme from the data-bs-theme attribute
-    let theme = $('html').attr('data-bs-theme');
-
-    if (theme === 'auto') {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    const theme = currentTheme();
 
     // Resolve Tabler tokens for the iframe body (parent CSS cannot style it).
     // Tabler defines them with var() and light-dark(), which only resolve in
@@ -122,18 +130,22 @@ const initialize = async (selector, options = {}) => {
     const [instance] = await hugerte.init(config);
     $(selector).data('hugerte', instance);
 
-    // The skin and content colors are fixed at init, so rebuild the editor in the new theme.
-    document.addEventListener(
-        'theme:changed',
-        () => {
-            if (!instance) return;
+    if (!instance) return;
 
-            instance.save();
-            instance.remove();
-            initialize(selector, options);
-        },
-        { once: true },
-    );
+    // The skin and content colors are fixed at init, so rebuild the editor in the new theme.
+    const rebuild = () => {
+        instance.save();
+        instance.remove();
+        initialize(selector, options);
+    };
+
+    // A theme change while the editor was loading had no listener yet.
+    if (currentTheme() !== theme) {
+        rebuild();
+        return;
+    }
+
+    document.addEventListener('theme:changed', rebuild, { once: true });
 };
 
 return initialize;
