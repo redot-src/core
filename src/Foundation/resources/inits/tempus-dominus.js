@@ -21,9 +21,18 @@ return (selector, options = {}) => {
                 clock: false,
             },
 
+            // Tempus Dominus defaults to Font Awesome, which isn't loaded.
             icons: {
+                type: 'icons',
+                time: 'ti ti-clock',
+                date: 'ti ti-calendar',
+                up: 'ti ti-chevron-up',
+                down: 'ti ti-chevron-down',
                 previous: isRtl ? 'ti ti-chevron-right' : 'ti ti-chevron-left',
                 next: isRtl ? 'ti ti-chevron-left' : 'ti ti-chevron-right',
+                today: 'ti ti-calendar-event',
+                clear: 'ti ti-trash',
+                close: 'ti ti-x',
             },
         },
 
@@ -31,6 +40,7 @@ return (selector, options = {}) => {
             locale: document.documentElement.lang || 'en',
             format: 'yyyy-MM-dd',
             hourCycle: 'h12',
+            dayViewHeaderFormat: { month: 'long', year: 'numeric' },
         },
     };
 

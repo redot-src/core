@@ -55,7 +55,7 @@ A layout loads the whole shared runtime with two components, so the list of libr
 </body>
 ```
 
-- **`<x-redot-styles>`** — Tabler (in the given `direction`, defaulting to the current language's), Tabler Icons, Glare, OverlayScrollbars, the `plugins-styles` stack, and `redot.css`. Load your application CSS right after it so your rules win.
+- **`<x-redot-styles>`** — Tabler (in the given `direction`, defaulting to the current language's), its theme options (colors, gray bases, radius, fonts), Tabler Icons, Glare, OverlayScrollbars, the `plugins-styles` stack, and `redot.css`. Load your application CSS right after it so your rules win.
 - **`<x-redot-scripts>`** — jQuery, Lodash, Tabler, `functions.js`, the bundled plugins, the translations and initializer bundles, the runtime (`runtime.js`: running initializers as markup appears, client-side form validation, the CSRF header and session-expiry dialog for AJAX, lightbox links, and Bootbox defaults), toasts, and the restoring of submitted input and validation errors. Load your application script right after it; `app.js` is yours to fill.
 
 The scaffold layout already uses both. To change what they load, [override](/components/overview) `resources/components/redot-styles.blade.php` or `redot-scripts.blade.php`.

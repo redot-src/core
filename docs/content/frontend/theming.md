@@ -4,12 +4,14 @@ The dashboard's look — light/dark mode, accent color, gray palette, corner rad
 
 ## Switching light / dark
 
-Any clickable element with a `data-theme` attribute toggles the color mode and remembers the choice (per area) in the browser:
+Any clickable element with a `set-theme` attribute toggles the color mode and remembers the choice (per area) in the browser. Until a visitor picks one, the mode is `auto`: it follows the system color scheme and updates when that changes. `set-theme="auto"` returns to it.
 
 ```blade
-<a href="#" data-theme="dark">{{ __('Dark mode') }}</a>
-<a href="#" data-theme="light">{{ __('Light mode') }}</a>
+<a href="#" set-theme="dark">{{ __('Dark mode') }}</a>
+<a href="#" set-theme="light">{{ __('Light mode') }}</a>
 ```
+
+Don't use `data-theme="…"` for a toggle: Tabler treats that attribute as a color-mode scope and restyles the element itself.
 
 The dashboard and website navbars already ship these toggles, so you rarely add them yourself. When the mode changes, a `theme:changed` event fires on `document` — listen for it if a widget needs to restyle itself (the date picker and rich editor already do).
 
