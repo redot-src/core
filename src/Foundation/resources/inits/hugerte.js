@@ -1,4 +1,17 @@
 /**
+ * Get the page's theme from the data-bs-theme attribute.
+ *
+ * @returns {string}
+ */
+const currentTheme = () => {
+    const theme = $('html').attr('data-bs-theme');
+
+    if (theme !== 'auto') return theme;
+
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+/**
  * Initialize the HugeRTE editor.
  *
  * @param {string} selector
@@ -6,18 +19,13 @@
  * @returns {object}
  * @see https://github.com/hugerte/hugerte-docs
  */
-return async (selector, options = {}) => {
+const initialize = async (selector, options = {}) => {
     if (typeof hugerte === 'undefined') {
         console.error('HugeRTE is not loaded.');
         return;
     }
 
-    // Get the theme from the data-bs-theme attribute
-    let theme = $('html').attr('data-bs-theme');
-
-    if (theme === 'auto') {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
+    const theme = currentTheme();
 
     // Resolve Tabler tokens for the iframe body (parent CSS cannot style it).
     // Tabler defines them with var() and light-dark(), which only resolve in
@@ -35,7 +43,7 @@ return async (selector, options = {}) => {
     // Uploads go to the URL the component passes; without one, image uploads are off.
     const uploadUrl = $(selector).attr('hugerte-upload-url');
 
-    options = Object.assign({}, options, {
+    const config = Object.assign({}, options, {
         selector: '#' + $(selector).attr('id'),
         language: document.documentElement.lang,
         directionality: document.documentElement.dir,
@@ -119,8 +127,25 @@ return async (selector, options = {}) => {
         },
     });
 
-    const [instance] = await hugerte.init(options);
+    const [instance] = await hugerte.init(config);
     $(selector).data('hugerte', instance);
 
-    document.addEventListener('theme:changed', () => instance?.destroy(), { once: true });
+    if (!instance) return;
+
+    // The skin and content colors are fixed at init, so rebuild the editor in the new theme.
+    const rebuild = () => {
+        instance.save();
+        instance.remove();
+        initialize(selector, options);
+    };
+
+    // A theme change while the editor was loading had no listener yet.
+    if (currentTheme() !== theme) {
+        rebuild();
+        return;
+    }
+
+    document.addEventListener('theme:changed', rebuild, { once: true });
 };
+
+return initialize;
