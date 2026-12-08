@@ -35,4 +35,4 @@ Tests that specifically check disabled features can opt out by setting `redot.te
 
 ## License
 
-This package is proprietary and intended for use only within the paid Redot Dashboard. See `LICENSE` for details.
+This package is proprietary and source-available: its code is public for reference, but only Redot and those it licenses may use it. See `LICENSE` for details.

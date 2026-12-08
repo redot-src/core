@@ -4,13 +4,19 @@ Copyright (c) 2026 Redot
 All rights reserved.
 
 This package, including all source code, assets, documentation, and related
-materials in this repository, is proprietary and confidential.
+materials in this repository, is proprietary. Its source code is publicly
+visible for reference only; that visibility grants no license to use it.
 
-Permission is granted only to use this package as part of the paid Redot
-Dashboard. No permission is granted to use, copy, modify, merge, publish,
+Permission to use this package is granted only to:
+
+1. Redot, in applications it builds and maintains, and Redot's clients in
+   using those applications; and
+2. anyone previously licensed by Redot to use this package, within the terms
+   of that license.
+
+No other permission is granted to use, copy, modify, merge, publish,
 distribute, sublicense, sell, lease, transfer, or create derivative works from
-this package outside of the paid Redot Dashboard, unless prior written
-permission is obtained from Redot.
+this package, unless prior written permission is obtained from Redot.
 
 Any unauthorized use is strictly prohibited.
 
