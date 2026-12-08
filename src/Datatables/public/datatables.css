@@ -42,6 +42,13 @@
     background: var(--tblr-bg-surface);
 }
 
+/* Header cells are tinted with a translucent fill; lay it over the surface so
+   the columns scrolling under a fixed header cell don't show through. */
+.datatable table th.fixed-start,
+.datatable table th.fixed-end {
+    background: linear-gradient(var(--tblr-table-th-bg), var(--tblr-table-th-bg)), var(--tblr-bg-surface);
+}
+
 /* ---------------------------------
  * Datatable Actions
  * --------------------------------- */
