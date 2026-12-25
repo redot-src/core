@@ -34,8 +34,8 @@ class StringFilter extends OperatorFilter
     protected function applyOperator(Builder $query, string $column, string $operator, mixed $value): void
     {
         match ($operator) {
-            'equals' => $query->where($column, $value),
-            'not_equals' => $query->where($column, '!=', $value),
+            'equals' => $this->applyEquals($query, $column, $value),
+            'not_equals' => $this->applyEquals($query, $column, $value, true),
             'contains' => $query->whereLike($column, "%$value%"),
             'not_contains' => $query->whereNotLike($column, "%$value%"),
             'starts_with' => $query->whereLike($column, "$value%"),
@@ -44,5 +44,22 @@ class StringFilter extends OperatorFilter
             'not_ends_with' => $query->whereNotLike($column, "%$value"),
             default => null,
         };
+    }
+
+    /**
+     * Compare the whole column with the value. PostgreSQL compares by case and can't compare JSON columns,
+     * so there the column is matched as text, ignoring case.
+     */
+    protected function applyEquals(Builder $query, string $column, mixed $value, bool $not = false): void
+    {
+        if ($query->getConnection()->getDriverName() !== 'pgsql') {
+            $query->where($column, $not ? '!=' : '=', $value);
+
+            return;
+        }
+
+        $value = addcslashes((string) $value, '\\%_');
+
+        $query->whereLike($column, $value, not: $not);
     }
 }
