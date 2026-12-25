@@ -24,7 +24,7 @@ function search_model(Builder|QueryBuilder $query, array $columns = [], ?string 
 
     return $query->where(function ($query) use ($columns, $term, $helper) {
         foreach ($columns as $column) {
-            $helper->orWithRelation($column, $query, fn ($query, string $column) => $query->where($column, 'like', "%{$term}%"));
+            $helper->orWithRelation($column, $query, fn ($query, string $column) => $query->whereLike($column, "%{$term}%"));
         }
     });
 }

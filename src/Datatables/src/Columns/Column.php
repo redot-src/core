@@ -368,12 +368,12 @@ class Column
         }
 
         if ($this->relationship) {
-            $this->orWithRelation($this->name, $query, fn (Builder $query, string $field) => $query->where($field, 'like', "%{$term}%"));
+            $this->orWithRelation($this->name, $query, fn (Builder $query, string $field) => $query->whereLike($field, "%{$term}%"));
 
             return;
         }
 
-        $query->orWhere($this->name, 'like', "%{$term}%");
+        $query->orWhereLike($this->name, "%{$term}%");
     }
 
     /**

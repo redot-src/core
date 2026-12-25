@@ -36,12 +36,12 @@ class StringFilter extends OperatorFilter
         match ($operator) {
             'equals' => $query->where($column, $value),
             'not_equals' => $query->where($column, '!=', $value),
-            'contains' => $query->where($column, 'like', "%$value%"),
-            'not_contains' => $query->where($column, 'not like', "%$value%"),
-            'starts_with' => $query->where($column, 'like', "$value%"),
-            'not_starts_with' => $query->where($column, 'not like', "$value%"),
-            'ends_with' => $query->where($column, 'like', "%$value"),
-            'not_ends_with' => $query->where($column, 'not like', "%$value"),
+            'contains' => $query->whereLike($column, "%$value%"),
+            'not_contains' => $query->whereNotLike($column, "%$value%"),
+            'starts_with' => $query->whereLike($column, "$value%"),
+            'not_starts_with' => $query->whereNotLike($column, "$value%"),
+            'ends_with' => $query->whereLike($column, "%$value"),
+            'not_ends_with' => $query->whereNotLike($column, "%$value"),
             default => null,
         };
     }
