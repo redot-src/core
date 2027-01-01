@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Traits\Macroable;
 use Redot\Datatables\Query\RelationSorter;
+use Redot\Datatables\Query\TranslationSorter;
 use Redot\Datatables\Traits\BuildAttributes;
 use Redot\Traits\InteractsWithRelations;
 
@@ -389,6 +390,12 @@ class Column
 
         if ($this->relationship) {
             RelationSorter::apply($query, $this->name, $direction);
+
+            return;
+        }
+
+        if (TranslationSorter::supports($query, $this->name)) {
+            TranslationSorter::apply($query, $this->name, $direction);
 
             return;
         }
