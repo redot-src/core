@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 use InvalidArgumentException;
 use Redot\Auth\Features\Feature;
@@ -338,7 +339,7 @@ class Panel
         return $this->query()
             ->where(function (Builder $query) use ($value) {
                 foreach ($this->identifiers as $column) {
-                    $query->orWhere($column, $value);
+                    $query->orWhere($column, $column === 'email' ? Str::lower($value) : $value);
                 }
             })
             ->first();

@@ -1,6 +1,6 @@
 # Middleware
 
-Redot Core applies three HTTP behaviors to every dashboard request: it resolves the active locale, gates dashboard routes by permission, and rebuilds front-end assets when sources change. These run automatically — a consuming app does not wire them up — so this page covers how the behavior affects requests and how to work with it.
+Redot Core applies four HTTP behaviors to dashboard requests: it resolves the active locale, gates dashboard routes by permission, rebuilds front-end assets when sources change, and lowercases submitted emails. These run automatically — a consuming app does not wire them up — so this page covers how the behavior affects requests and how to work with it.
 
 ## Locale resolution
 
@@ -79,6 +79,22 @@ php artisan dependencies:build
 ```
 
 See the [Asset & Init System](/frontend/asset-system) for the bigger picture.
+
+## Lowercase emails
+
+An email address submitted in an `email` field is lowercased on every web and API request, before validation runs. Sign-in, password reset and `unique` rules then ignore case on every database. Values in the query string of a `GET` request are left as typed.
+
+Save emails the same way by adding the [LowercasesEmail](/foundation/traits/lowercases-email) trait to the models people sign in with.
+
+::: warning Updating an existing app
+MariaDB and MySQL ignore case by default, so they need nothing. On PostgreSQL and SQLite, lowercase the saved emails before you deploy, or accounts saved in mixed case can't sign in. Do this for every table people sign in with:
+
+```sql
+UPDATE users SET email = LOWER(email);
+```
+
+If the same address was registered twice in different cases, this fails on the unique index. Merge or rename those accounts first.
+:::
 
 ## Related
 

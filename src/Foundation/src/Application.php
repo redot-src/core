@@ -13,6 +13,7 @@ use Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful;
 use Redot\Http\Controllers\FallbackController;
 use Redot\Http\Middleware\EnsureDependenciesBuilt;
 use Redot\Http\Middleware\Localization;
+use Redot\Http\Middleware\LowercaseEmail;
 use Redot\Http\Middleware\RoutePermission;
 use Throwable;
 
@@ -76,6 +77,8 @@ class Application extends LaravelApplication
             ->withCommands([base_path('app/Console/Commands'), base_path('routes/console.php')])
 
             ->withMiddleware(function (Middleware $middleware) {
+                $middleware->append(LowercaseEmail::class);
+
                 $middleware->web(remove: [
                     SubstituteBindings::class,
                 ]);

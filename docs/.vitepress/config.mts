@@ -103,6 +103,7 @@ export default defineConfig({
                         collapsed: true,
                         items: [
                             { text: 'CanUploadFile', link: '/foundation/traits/can-upload-file' },
+                            { text: 'LowercasesEmail', link: '/foundation/traits/lowercases-email' },
                             { text: 'RespondAsApi', link: '/foundation/traits/respond-as-api' },
                             { text: 'Taggable', link: '/foundation/traits/taggable' },
                             { text: 'UserAuditable', link: '/foundation/traits/user-auditable' },
